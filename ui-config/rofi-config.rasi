@@ -1,0 +1,21 @@
+configuration {
+  modi: "drun,run";
+  show-icons: true;
+  icon-theme: "Papirus-Dark";
+  display-drun: "Apps";
+}
+* {
+  background: #0D0D12;
+  foreground: #FFFFFF;
+  selected-background: #E50914;
+  selected-foreground: #FFFFFF;
+  border-color: #262630;
+}
+window { background-color: @background; border: 1px; border-color: @border-color; border-radius: 10px; width: 520px; }
+mainbox { children: [inputbar, listview]; padding: 12px; }
+inputbar { children: [prompt, entry]; padding: 8px; }
+prompt { text-color: #E50914; }
+entry { text-color: @foreground; placeholder: "Search apps..."; }
+listview { lines: 8; spacing: 4px; }
+element { padding: 8px; border-radius: 6px; text-color: @foreground; }
+element selected { background-color: @selected-background; text-color: @selected-foreground; }

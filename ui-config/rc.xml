@@ -1,0 +1,9 @@
+<?xml version="1.0"?>
+<openbox_config xmlns="http://openbox.org/3.4/rc">
+  <theme><name>ZERO7X-Dark</name></theme>
+  <applications>
+    <application title="*ZERO7X PCX*">
+      <decor>no</decor>
+    </application>
+  </applications>
+</openbox_config>
