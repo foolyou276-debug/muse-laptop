@@ -1,0 +1,2 @@
+#!/bin/bash
+exec "$HOME/workspace/bin/ai-chromium" --app=https://rustyard.store/ "$@"

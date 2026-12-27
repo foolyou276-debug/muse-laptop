@@ -1,0 +1,4 @@
+#!/usr/bin/env bash
+export DISPLAY=:99
+export WINEPREFIX="$HOME/workspace/wineprefix"
+exec /usr/lib/wine/wine64 "$@"

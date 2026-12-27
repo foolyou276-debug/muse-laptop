@@ -1,0 +1,2 @@
+#!/bin/bash
+DISPLAY=:99 /home/hatch/workspace/ai_venv/bin/python3 /home/hatch/workspace/bin/secure_vault.py "$@"

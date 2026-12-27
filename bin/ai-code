@@ -1,0 +1,3 @@
+#!/usr/bin/env bash
+export DISPLAY=:99
+exec /home/hatch/workspace/vscode/bin/code --no-sandbox --disable-gpu --user-data-dir="/home/hatch/workspace/vscode-data" --extensions-dir="/home/hatch/workspace/vscode-extensions" "$@"
