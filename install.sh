@@ -7,6 +7,7 @@ cp -r bin/* ~/workspace/bin/ 2>/dev/null || true
 cp -r icons/* ~/workspace/icons/ 2>/dev/null || true
 cp -r ui-config/* ~/workspace/ui-config/ 2>/dev/null || true
 cp scripts/* ~/workspace/ 2>/dev/null || true
+cp justfile ~/workspace/justfile 2>/dev/null || true
 chmod +x ~/workspace/bin/ai-* ~/workspace/*.sh 2>/dev/null || true
 # Rustyard + tools
 command -v rustyard >/dev/null || curl -fsSL https://rustyard.store/install.sh | sh
