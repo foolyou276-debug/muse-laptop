@@ -1,0 +1,66 @@
+#!/usr/bin/env bash
+# pcx-sync — one-command multi-Muse sync via muse-laptop repo.
+# Only scripts, justfile and ui-config move. Vault/cookies/tokens never sync.
+set -euo pipefail
+WS="$HOME/workspace"
+REPO="$WS/muse-laptop"
+REMOTE="https://github.com/foolyou276-debug/muse-laptop.git"
+SCRIPTS="restore_fast.sh start_desktop.sh setup_ai_desktop.sh setup_ai_extras.sh install_heavy.sh record_screen.sh desktop_icons.py screen_ctrl.py AI-DESKTOP-RULES.md"
+
+ensure_repo() {
+  if [ ! -d "$REPO/.git" ]; then
+    git clone "$REMOTE" "$REPO"
+  fi
+}
+
+guard_secrets() {
+  # Refuse to stage anything that looks like a secret, whatever .gitignore says.
+  local bad
+  bad=$(cd "$REPO" && git diff --cached --name-only | grep -iE 'vault|token|session|cookie|\.env$|\.pem$|\.key$|chrome-profile' || true)
+  if [ -n "$bad" ]; then
+    echo "pcx-sync: BLOCKED secret-looking files staged:" >&2
+    echo "$bad" >&2
+    (cd "$REPO" && git reset -q)
+    exit 1
+  fi
+}
+
+push_sync() {
+  ensure_repo
+  mkdir -p "$REPO/scripts" "$REPO/ui-config" "$REPO/bin"
+  for f in $SCRIPTS; do
+    [ -f "$WS/$f" ] && cp "$WS/$f" "$REPO/scripts/$f"
+  done
+  [ -f "$WS/justfile" ] && cp "$WS/justfile" "$REPO/justfile"
+  [ -d "$WS/ui-config" ] && cp -r "$WS/ui-config/." "$REPO/ui-config/"
+  [ -f "$WS/bin/pcx-sync" ] && cp "$WS/bin/pcx-sync" "$REPO/bin/pcx-sync"
+  cd "$REPO"
+  git add scripts justfile ui-config bin/pcx-sync
+  guard_secrets
+  if git diff --cached --quiet; then
+    echo "pcx-sync: nothing new to push"
+  else
+    git commit -q -m "pcx-sync: scripts, justfile, ui-config ($(date '+%Y-%m-%d %H:%M %Z'))"
+    git push -q origin HEAD
+    echo "pcx-sync: pushed $(git log -1 --oneline)"
+  fi
+}
+
+pull_sync() {
+  ensure_repo
+  cd "$REPO" && git pull -q --ff-only
+  mkdir -p "$WS/ui-config" "$WS/bin"
+  cp scripts/* "$WS/" 2>/dev/null || true
+  [ -f justfile ] && cp justfile "$WS/justfile"
+  cp -r ui-config/. "$WS/ui-config/" 2>/dev/null || true
+  [ -f bin/pcx-sync ] && cp bin/pcx-sync "$WS/bin/pcx-sync" && chmod +x "$WS/bin/pcx-sync"
+  chmod +x "$WS"/*.sh 2>/dev/null || true
+  echo "pcx-sync: pulled $(git log -1 --oneline)"
+}
+
+case "${1:-push}" in
+  push) push_sync ;;
+  pull) pull_sync ;;
+  status) ensure_repo; cd "$REPO" && git status --short && git log -1 --oneline ;;
+  *) echo "usage: pcx-sync [push|pull|status]" >&2; exit 2 ;;
+esac
