@@ -1,0 +1,33 @@
+#!/usr/bin/env bash
+# pcx-status — ZERO7X PCX ek nazar mein
+export LANG="${LANG:-C.UTF-8}" LC_ALL="${LC_ALL:-C.UTF-8}"
+echo "=== PCX STATUS ==="
+echo "hostname: $(hostname)  user: $(id -un)  LANG: $LANG"
+echo
+echo "-- disk (free) --"
+df -h / "$HOME/workspace" /tmp 2>/dev/null
+echo
+echo "-- RAM / swap --"
+free -h
+echo
+echo "-- desktop processes --"
+for p in Xvfb openbox tint2 x11vnc websockify; do
+  if pgrep -x "$p" >/dev/null 2>&1 || pgrep -f "$p" >/dev/null 2>&1; then
+    echo "$p: RUNNING"
+  else
+    echo "$p: STOPPED"
+  fi
+done
+echo
+echo "-- top processes by RSS (MB) --"
+ps -eo rss,comm --sort=-rss 2>/dev/null | head -11 | awk 'NR==1{print "RSS_MB  COMMAND"} NR>1{printf "%6.0f  %s\n", $1/1024, $2}'
+echo
+echo "-- core tools --"
+export PATH="$HOME/workspace/bin:$HOME/.local/bin:$PATH"
+for t in rustyard fd bat eza zoxide uv just zed photocraft filmcraft; do
+  if command -v "$t" >/dev/null 2>&1 || [ -x "$HOME/.local/bin/$t" ] || [ -x "$HOME/workspace/bin/$t" ] || [ -x "$HOME/workspace/bin/ai-$t" ]; then
+    echo "$t: ok"
+  else
+    echo "$t: missing"
+  fi
+done

@@ -1,16 +1,17 @@
 import tkinter as tk, subprocess, os
 from PIL import Image, ImageTk
-apps=[("This PC","/home/hatch/workspace/icons/thispc.png","/home/hatch/workspace/bin/ai-thispc"),
-("Chromium","/home/hatch/workspace/icons/chromium.png","/home/hatch/workspace/bin/ai-chromium"),
-("CapCut","/home/hatch/workspace/icons/capcut.png","/home/hatch/workspace/bin/ai-capcut"),
-("Pinterest","/home/hatch/workspace/icons/pinterest.png","/home/hatch/workspace/bin/ai-pinterest"),
-("GitHub","/home/hatch/workspace/icons/github.png","/home/hatch/workspace/bin/ai-github"),
-("VS Code","/home/hatch/workspace/icons/vscode-icon.png","/home/hatch/workspace/bin/ai-code"),
-("Arke","/home/hatch/workspace/icons/arke.png","/home/hatch/workspace/bin/ai-arke"),
-("PhotoCraft","/home/hatch/workspace/icons/photocraft.png","/home/hatch/workspace/bin/ai-photocraft"),
-("Rustyard","/home/hatch/workspace/icons/rustyard.png","/home/hatch/workspace/bin/ai-rustyard"),
-("Zed","/home/hatch/workspace/icons/zed.png","/home/hatch/workspace/bin/ai-zed")]
-wall=Image.open("/home/hatch/workspace/tmp/wallpaper-1280.png").convert("RGB")
+import os
+apps=[(n,os.path.expanduser(i),os.path.expanduser(c)) for n,i,c in [("This PC","~/workspace/icons/thispc.png","~/workspace/bin/ai-thispc"),
+("Chromium","~/workspace/icons/chromium.png","~/workspace/bin/ai-chromium"),
+("CapCut","~/workspace/icons/capcut.png","~/workspace/bin/ai-capcut"),
+("Pinterest","~/workspace/icons/pinterest.png","~/workspace/bin/ai-pinterest"),
+("GitHub","~/workspace/icons/github.png","~/workspace/bin/ai-github"),
+("VS Code","~/workspace/icons/vscode-icon.png","~/workspace/bin/ai-code"),
+("Arke","~/workspace/icons/arke.png","~/workspace/bin/ai-arke"),
+("PhotoCraft","~/workspace/icons/photocraft.png","~/workspace/bin/ai-photocraft"),
+("Rustyard","~/workspace/icons/rustyard.png","~/workspace/bin/ai-rustyard"),
+("Zed","~/workspace/icons/zed.png","~/workspace/bin/ai-zed")]]
+wall=Image.open(os.path.expanduser("~/workspace/tmp/wallpaper-1280.png")).convert("RGB")
 root=tk.Tk(); root.overrideredirect(True); root.geometry("96x640+12+12")
 root.update_idletasks()
 try:
