@@ -18,9 +18,13 @@ cp wallpaper.jpg ~/workspace/wallpaper.jpg 2>/dev/null || true
 chmod +x ~/workspace/bin/pcx-status 2>/dev/null || true
 chmod +x ~/workspace/bin/ai-* ~/workspace/*.sh 2>/dev/null || true
 # Rustyard + tools
-command -v rustyard >/dev/null || curl -fsSL https://rustyard.store/install.sh | sh
+if ! command -v rustyard >/dev/null; then
+  curl -fsSL https://rustyard.store/install.sh -o "$WS/tmp/rustyard-install.sh"
+  echo "Rustyard installer downloaded to $WS/tmp/rustyard-install.sh (sha256: $(sha256sum "$WS/tmp/rustyard-install.sh" | cut -d' ' -f1))"
+  sh "$WS/tmp/rustyard-install.sh"
+fi
 export PATH="$HOME/.local/bin:$HOME/workspace/bin:$PATH"
 for a in fd bat eza zoxide uv just photocraft zed wezterm filmcraft pdfcraft oculante effectcraft maia artcraft biome czkawka delta difftastic gitui helix hyperfine mdbook mise ruff starship typst yazi zellij; do rustyard install --yes $a || true; done
-rm -rf "$TMPDIR"/* 2>/dev/null || true # clean TMPDIR after install
+# TMPDIR is NOT wiped: it may hold the cloned repo and user files.
 bash ~/workspace/restore_fast.sh || true
 echo "=== Done! PCX chal raha hai DISPLAY=:99 par ==="

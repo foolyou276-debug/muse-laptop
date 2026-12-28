@@ -23,7 +23,8 @@ echo "ZERO7X PCX fast boot done"
 mkdir -p ~/.config/openbox; cp ~/workspace/ui-config/rc.xml ~/.config/openbox/rc.xml
 $SUDO cp ~/workspace/bin/ai-thispc /usr/local/bin/this-pc 2>/dev/null; $SUDO chmod +x /usr/local/bin/this-pc 2>/dev/null
 DISPLAY=:99 openbox --reconfigure 2>/dev/null || true
-mkdir -p ~/.config/gh && cp -r ~/workspace/gh-config/* ~/.config/gh/ 2>/dev/null || true
+# gh-config is NOT copied automatically (it can hold auth tokens).
+# Restore it manually only on your own machine if you saved it yourself.
 $SUDO cp ~/workspace/bin/ai-vault /usr/local/bin/ai-vault 2>/dev/null || printf '#!/bin/bash\nDISPLAY=:99 %s/workspace/ai_venv/bin/python3 %s/workspace/bin/secure_vault.py "$@"\n' "$HOME" "$HOME" | $SUDO tee /usr/local/bin/ai-vault >/dev/null; $SUDO chmod +x /usr/local/bin/ai-vault
 $SUDO cp ~/workspace/bin/ai-photocraft /usr/local/bin/ai-photocraft; $SUDO chmod +x /usr/local/bin/ai-photocraft
 $SUDO cp ~/workspace/bin/ai-rustyard /usr/local/bin/ai-rustyard; $SUDO chmod +x /usr/local/bin/ai-rustyard
